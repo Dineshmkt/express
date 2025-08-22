@@ -1,0 +1,36 @@
+data={}
+data.employees=require('../model/employees.json')
+
+const getAllEmployees=(req,res)=>{
+    res.json(data.employees)
+}
+
+const createNewEmployees=(req,res)=>{
+    res.json({
+        "firstName": req.body.firstname,
+        "lastName": req.body.lastname
+    })
+}
+
+const updateEmployees=(req,res)=>{
+    res.json({
+        "firstname": req.body.firstname,
+        "lastname": req.body.lastname
+    })
+}
+
+const deleteEmployee=(req,res)=>{
+    res.json({"id":req.body.id})
+}
+
+const getEmployee=(req,res)=>{
+    res.json({"id":req.params.id})
+ }
+module.exports = {
+    getAllEmployees,
+    createNewEmployees,
+    updateEmployees,
+    deleteEmployee,
+    getEmployee,
+    
+}
